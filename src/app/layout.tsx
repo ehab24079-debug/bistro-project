@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
+import MainHeader from "@/components/main-components/ManiHeader";
+import MainFooter from "@/components/main-components/MainFooter";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const PoppinsF = Poppins({
+  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });
 
@@ -23,11 +21,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${PoppinsF.variable}  h-full antialiased scroll-smooth scrollbar-thumb-[#ff6b35] scrollbar-track-[#0f0f0f]`} >
+      <body data-theme="light" className="min-h-full flex flex-col overflow-x-hidden">
+        <MainHeader />
+        {children}
+        <MainFooter/>
+      </body>
     </html>
   );
 }
